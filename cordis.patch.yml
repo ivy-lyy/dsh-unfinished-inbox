@@ -1,0 +1,4 @@
+- insert:
+    - id: unfinished-inbox
+      name: '@local/dsh-unfinished-inbox'
+      config: {}

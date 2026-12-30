@@ -1,0 +1,73 @@
+{
+  "name": "@local/dsh-unfinished-inbox",
+  "version": "0.5.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Ivy",
+  "description": "从历史对话里找出还没拍板、还没落实或没有下文的事，整理成可搜索、可筛选、默认收起低优先杂务的紧凑待办收件箱。",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivy-lyy/dsh-unfinished-inbox.git"
+  },
+  "homepage": "https://github.com/ivy-lyy/dsh-unfinished-inbox#readme",
+  "bugs": {
+    "url": "https://github.com/ivy-lyy/dsh-unfinished-inbox/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "icon": "icon.svg",
+  "engines": {
+    "dsh": ">=0.4.0-rc.1 <0.5.0"
+  },
+  "scripts": {
+    "test": "node test/host.test.mjs && node test/theme.test.mjs && node test/priority.test.mjs && node test/scenarios.test.mjs && node test/safety.test.mjs && node test/resilience.test.mjs && node test/review-regressions.test.mjs && node test/auto-retry.test.mjs && node test/controls.test.mjs && node test/client-controls.test.mjs && node --test test/inbox-review-041.test.mjs && node --test test/inbox-review-042.test.mjs",
+    "test:host": "node test/host.test.mjs",
+    "test:theme": "node test/theme.test.mjs",
+    "test:safety": "node test/safety.test.mjs",
+    "test:resilience": "node test/resilience.test.mjs",
+    "test:review": "node test/review-regressions.test.mjs",
+    "test:retry": "node test/auto-retry.test.mjs",
+    "test:controls": "node test/controls.test.mjs",
+    "test:ui": "node test/client-controls.test.mjs",
+    "test:review041": "node --test test/inbox-review-041.test.mjs",
+    "test:review042": "node --test test/inbox-review-042.test.mjs",
+    "test:priority": "node test/priority.test.mjs",
+    "test:scenarios": "node test/scenarios.test.mjs",
+    "build:release": "node scripts/build-release.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

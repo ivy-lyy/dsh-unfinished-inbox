@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Unfinished inbox",
+    "description": "Find undecided, unstarted, or abandoned work across past conversations and turn it into a compact, searchable, filterable todo inbox that hides low-priority chores by default, supports only-priority, verified short red flags, manual priority and undo, and follows DSH light and dark themes.",
+    "detail": "docs/DETAIL.en.md"
+  }
+}
