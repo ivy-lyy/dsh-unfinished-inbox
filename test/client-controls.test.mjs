@@ -2,6 +2,7 @@
 // the real client.js against a mocked fetch. No browser, no DSH, no network,
 // no real conversations and no model calls.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 
 // ---------------------------------------------------------------------------
 // Browser globals expected by client.js (module executes on import).
@@ -1113,6 +1114,22 @@ try {
     mini.unmount();
     await shutdown();
   }
+
+  // v0.5.2 branding checks: sidebar glyph must stay monochrome (host ink via
+  // currentColor), while the locale DSH loads for Chinese is locale/zh.json.
+  const clientSource = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8');
+  const sidebarStart = clientSource.indexOf('    function SidebarIcon(props) {');
+  const sidebarEnd = clientSource.indexOf('    function RefreshIcon(props) {', sidebarStart);
+  assert.ok(sidebarStart >= 0 && sidebarEnd > sidebarStart, 'SidebarIcon source located');
+  const sidebarSource = clientSource.slice(sidebarStart, sidebarEnd);
+  assert.ok(sidebarSource.includes("stroke: 'currentColor'") && sidebarSource.includes("fill: 'currentColor'"), 'sidebar icon uses currentColor');
+  const afterDefs = sidebarSource.slice(sidebarSource.indexOf("h('g', { mask"));
+  assert.ok(afterDefs.length > 0 && !/#[0-9A-Fa-f]{3,8}/.test(afterDefs), 'visible sidebar icon shapes have no hard-coded colors');
+  const zhLocale = JSON.parse(fs.readFileSync(new URL('../locale/zh.json', import.meta.url), 'utf8'));
+  assert.equal(zhLocale.meta.title, '未竟待办', 'zh locale title');
+  assert.ok(zhLocale.meta.description.includes('历史对话'), 'zh locale description');
+  const enLocale = JSON.parse(fs.readFileSync(new URL('../locale/en.json', import.meta.url), 'utf8'));
+  assert.equal(enLocale.meta.title, 'Unfinished inbox', 'en locale title');
 
   console.log('client controls test passed');
 } finally {
