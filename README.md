@@ -68,7 +68,7 @@
 node --check index.js
 node --check client.js
 npm test                         # 十二组测试：host / theme / priority / scenarios / safety / resilience / review / auto-retry / controls / client-controls / Codex 041 12 项 / Codex 042 12 项
-node scripts/build-release.mjs   # 生成 release/dsh-unfinished-inbox-0.5.0/
+node scripts/build-release.mjs   # 生成 release/dsh-unfinished-inbox-0.5.1/
 node scripts/render-demo.mjs     # 可选：用真实样式重渲染公开预览图（需 Chrome/Edge）
 ```
 

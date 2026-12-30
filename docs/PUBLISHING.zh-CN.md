@@ -1,4 +1,4 @@
-# 发布清单（v0.5.0）
+# 发布清单（v0.5.1）
 
 这份清单给维护者用。源码仓库里的本地开发包名是 `@local/dsh-unfinished-inbox`；公开包名是 `dsh-unfinished-inbox`。
 
@@ -6,7 +6,7 @@
 
 - **许可证**：已按 MIT 准备（见 `LICENSE` 与 `package.json` 的 `"license": "MIT"`，版权署名为 Ivy）。如要改为其他许可证，请同时修改这两处。
 - **GitHub 仓库**：目标公开仓库为 `https://github.com/ivy-lyy/dsh-unfinished-inbox`（账号登录名 `ivy-lyy`，显示名 `ivy0423`）；`package.json` 已填 `repository`、`homepage`、`bugs`，仓库根另有 `screenshots.json` 声明两张预览图。收录 CI 要求仓库创建满 1 天，仓库建立后至少等 24 小时再提交市场 PR。
-- **npm 包名**：`dsh-unfinished-inbox` 已查询 registry 为 404（可用）。npm **不是** awesome-dsh-plugin 收录的硬性前提（从 GitHub 源码也可安装），但推荐发布到 npm，以获得更快安装、下载量展示和更少的构建拦截；发布前需维护者本人登录 npm。
+- **npm 包名**：`dsh-unfinished-inbox` 已发布 0.5.0 和 0.5.1（发布前需维护者本人登录 npm）。npm **不是** awesome-dsh-plugin 收录的硬性前提（从 GitHub 源码也可安装），但推荐发布到 npm，以获得更快安装、下载量展示和更少的构建拦截。
 - **隐私检查**：发布包只包含 `docs/screenshot-light.png`、`docs/screenshot-dark.png` 两张使用虚构数据的预览图；不要打包真实的待办截图、`release/` 目录或本机配置。
 
 ## 2. 生成并检查发布目录
@@ -17,7 +17,7 @@ node scripts/build-release.mjs
 
 脚本会：
 
-- 创建 `release/dsh-unfinished-inbox-0.5.0/`；
+- 创建 `release/dsh-unfinished-inbox-0.5.1/`；
 - 复制 `index.js`、`client.js`、`cordis.patch.yml`、`icon.svg`、`README.md`、`CHANGELOG.md`、`LICENSE`、`locale/`、`docs/`；
 - 把包名改为公开名 `dsh-unfinished-inbox`，将 `private` 设为 `false`，去掉 `scripts`；
 - 把 `cordis.patch.yml` 与 `client.js` 中的 `@local/dsh-unfinished-inbox` 改成 `dsh-unfinished-inbox`（客户端模块 id 必须与安装后的包名一致）。
@@ -27,17 +27,17 @@ node scripts/build-release.mjs
 
 ## 3. 打包
 
-在 `release/dsh-unfinished-inbox-0.5.0/` 目录执行：
+在 `release/dsh-unfinished-inbox-0.5.1/` 目录执行：
 
 ```powershell
 pnpm pack --pack-destination ..
 ```
 
-会得到 `release/dsh-unfinished-inbox-0.5.0.tgz`。用 `tar -tzf release/dsh-unfinished-inbox-0.5.0.tgz` 检查：应包含 `package/package.json`、`package/index.js`、`package/client.js`、`package/cordis.patch.yml`、`package/icon.svg`、`package/README.md`、`package/CHANGELOG.md`、`package/LICENSE`、`package/locale/*.json` 以及 `package/docs/` 下的说明、验收记录与两张预览图；不应出现 `test/`、`scripts/`、`design/`、`release/`、备份目录或任何真实待办数据。
+会得到 `release/dsh-unfinished-inbox-0.5.1.tgz`。用 `tar -tzf release/dsh-unfinished-inbox-0.5.1.tgz` 检查：应包含 `package/package.json`、`package/index.js`、`package/client.js`、`package/cordis.patch.yml`、`package/icon.svg`、`package/README.md`、`package/CHANGELOG.md`、`package/LICENSE`、`package/locale/*.json` 以及 `package/docs/` 下的说明、验收记录与两张预览图；不应出现 `test/`、`scripts/`、`design/`、`release/`、备份目录或任何真实待办数据。
 
 ## 4. 上传（需要维护者本人登录与确认）
 
-1. 在公开 GitHub 仓库推送源码与 tag `v0.5.0`。`.gitignore` 已排除 `release/`、`design/` 等本地/构建产物。
+1. 在公开 GitHub 仓库推送源码与 tag `v0.5.1`。`.gitignore` 已排除 `release/`、`design/` 等本地/构建产物。
 2. 用维护者账号发布到 npm：在发布目录执行 `npm publish --access public`（或 `pnpm publish --access public`）。发布前请确认 npm 登录身份与包名。
 3. 到 [awesome-dsh-plugin/awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 按其 README 的格式提 PR，把插件加入精选列表；**不要**向 `dsh-market/dsh-market` 仓库提插件条目（那是市场应用本身）。站点与 DSH 插件市场通常会在一天内自动收录。
 
@@ -49,7 +49,7 @@ pnpm pack --pack-destination ..
 
 ## 5. 发布后验收
 
-- 在新的 DSH 0.4 profile 中从插件市场或插件管理器安装 `dsh-unfinished-inbox@0.5.0`。
+- 在新的 DSH 0.4 profile 中从插件市场或插件管理器安装 `dsh-unfinished-inbox@0.5.1`。
 - 确认侧边栏出现「未竟待办」与待处理数量徽标；重启 DSH 后入口仍在。
 - **首次同意检查**：全新安装后等待至少 10 秒，确认没有自动调用模型、没有生成待办。首次页面应显示当前整理范围（默认全部历史）、范围内段数、可用段数与 provider/model，自动整理勾选框默认不勾；点「开始整理我的对话」后才发起首次整理。预览加载时开始按钮不可点；改范围或排除对话正在保存时也不可点；若开始前新增会话或切换模型，应提示变化并要求按新预览重新确认，不能直接发送，也不能因此保存开启自动整理。
 - **自动整理选择检查**：首次页勾选「以后每 6 小时自动整理」→ 制造预览变化（新增对话）→ 点开始收到「已变化」→ 取消勾选 → 再点开始。完成后磁盘/重启后的设置中自动整理必须为 **关闭**，页头不出现「自动整理：…」开启标签，且不会安排后台自动任务。反过来勾选并成功开始后才应为开启，页头显示「自动整理：每 6 小时」。

@@ -1118,7 +1118,27 @@ window.__ModuleLoader__.load({
 
     function SidebarIcon(props) {
       const size = props && typeof props.size === 'number' && props.size > 0 ? props.size : 18;
-      return h(TrayGlyph, { size: size });
+      // 简化版品牌标：去掉阴影和厚白边，保证 16~18px 下仍能看清
+      // 蓝气泡、薄荷绿后层与珊瑚红书签。详细品牌图见 icon.svg。
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 64 64', fill: 'none',
+        'aria-hidden': 'true', focusable: 'false',
+      },
+        h('g', { transform: 'rotate(-8 27 24)' },
+          h('rect', { x: 7, y: 6, width: 38, height: 34, rx: 12, fill: '#5BE8C4', stroke: '#FFFFFF', strokeWidth: 2 })
+        ),
+        h('path', {
+          d: 'M23 17H43C49.4 17 54 21.5 54 28V38.5C54 45 49.4 49.5 43 49.5H26L18 55.5C16 56.9 13.8 55.3 14.5 53.2L17 47.7C13.9 45.5 12 41.9 12 38.5V28C12 21.5 16.6 17 23 17Z',
+          fill: '#4F88FF', stroke: '#FFFFFF', strokeWidth: 2, strokeLinejoin: 'round',
+        }),
+        h('circle', { cx: 24, cy: 34, r: 3.2, fill: '#FFFFFF' }),
+        h('circle', { cx: 32, cy: 34, r: 3.2, fill: '#FFFFFF' }),
+        h('circle', { cx: 40, cy: 34, r: 3.2, fill: '#FFFFFF' }),
+        h('path', {
+          d: 'M47 10H52C55 10 57 12.3 57 15.2V31L50.5 26.7L44 31V15.2C44 12.3 46 10 49 10Z',
+          fill: '#FF586B', stroke: '#FFFFFF', strokeWidth: 2, strokeLinejoin: 'round',
+        })
+      );
     }
 
     function RefreshIcon(props) {
