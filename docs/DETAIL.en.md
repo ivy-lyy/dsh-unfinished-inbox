@@ -7,7 +7,7 @@ Unfinished inbox reads top-level conversations in DSH, asks the configured auxil
 - The inbox follows DSH's current appearance automatically. Light mode uses **Mist Blue & Teal** (a pale blue-grey gradient canvas, white cards, deep teal primary buttons, bright blue active states); dark mode uses **Blue-Black Night** (a blue-black gradient canvas, deep blue-grey cards, pale grey text, bright teal primary buttons). There is no separate theme switch; changing DSH's Light / Dark / Follow system setting takes effect immediately.
 - Colours have fixed roles: blue, blue-grey, green, and teal handle navigation, filters, ordinary actions, and statuses. **Coral red is reserved for importance / priority**: high-priority rows show a filled coral "Priority" chip, a 4px coral left bar, and a faint coral surface. Ordinary items and buttons never use red.
 - Low-priority items remain hidden by default; when shown, they use muted cool greys so they do not compete with high-priority signals. Reduced-motion preferences are respected.
-- The public preview images (`docs/screenshot-light.png`, `docs/screenshot-dark.png`) use fictional sample data and do not represent any user's real inbox.
+- The public preview images (`docs/screenshot-light.png`, `docs/screenshot-dark.png`) use fictional sample data throughout, including the DSH desktop sidebar, workspace conversation names and todo list; they do not represent any user's real inbox.
 
 ## What it looks for
 
@@ -129,5 +129,5 @@ The API does not accept arbitrary paths, prompts, or model endpoints; models res
 - Permanent exclusion keeps local summaries; there is no per-conversation delete UI yet, and no daily token/call budget, snooze reminders, “today's picks”, change summaries, 48-hour auto-red, complex date system, due-date reminders, or per-item "don't remind me / misidentified" actions. **Undo** covers only the most recent status or priority change, not scope, auto-sort, exclusion/restore, or scanning. Stopping aborts the local pass, but a request already sent and not yet answered by the provider may still be billed.
 - Far-off deadlines keep an ordinary date label and do not turn red automatically; unchanged old conversations are not re-scanned or re-judged because the prompt changed. Legacy red flags and long excerpts are not rewritten automatically; the old red flag updates only after that conversation changes or is force-scanned under the new rules. Real-model acceptance and simulation tests are recorded separately in [ACCEPTANCE.zh-CN.md](ACCEPTANCE.zh-CN.md).
 - Host integration depends on DSH 0.4 `sessionQuery`, `llm`, `auxiliaryModel`, `agentDefaultModel`, `webServer`, and client slot/layout APIs. Re-verify after a major DSH upgrade.
-- v0.5.3 supports DSH `>=0.4.0-rc.1 <0.5.0`. The public package name is `dsh-unfinished-inbox`; the local development package remains `@local/dsh-unfinished-inbox`.
+- v0.5.4 supports DSH `>=0.4.0-rc.1 <0.5.0`. The public package name is `dsh-unfinished-inbox`; the local development package remains `@local/dsh-unfinished-inbox`.
 - Not yet implemented: deleting one conversation's local summaries and daily token/call budgets.

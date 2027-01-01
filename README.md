@@ -12,9 +12,9 @@
 
 [快速安装](#快速安装) · [隐私与费用](#隐私与费用) · [使用详解](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.zh-CN.md) · [English guide](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.en.md) · [更新记录](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/CHANGELOG.md) · [反馈问题](https://github.com/ivy-lyy/dsh-unfinished-inbox/issues)
 
-![未竟待办浅色预览，优先事项显示简短依据，可从清单直接回到原对话](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-light.png)
+![未竟待办浅色预览：DSH 桌面侧边栏与待办收件箱，优先事项显示简短依据，可从清单直接回到原对话](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-light.png)
 
-界面使用虚构示例数据。[查看深色模式](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-dark.png)
+界面、桌面侧边栏、工作区会话名与待办均使用虚构示例数据。[查看深色模式](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-dark.png)
 
 ## 快速安装
 
