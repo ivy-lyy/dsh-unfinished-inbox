@@ -10,23 +10,29 @@
 
 > 🔒 首次整理由你确认范围，自动整理默认关闭。待办结果保存在本机，整理时会使用你在 DSH 中配置的模型服务，可能产生费用。
 
-[快速安装](#快速安装) · [隐私与费用](#隐私与费用) · [使用详解](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.zh-CN.md) · [English guide](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.en.md) · [更新记录](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/CHANGELOG.md) · [反馈问题](https://github.com/ivy-lyy/dsh-unfinished-inbox/issues)
+[快速安装](#快速安装) · [隐私与费用](#隐私与费用) · [使用详解](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.zh-CN.md) · [English](#english) · [English guide](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.en.md) · [更新记录](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/CHANGELOG.md) · [反馈问题](https://github.com/ivy-lyy/dsh-unfinished-inbox/issues)
 
-![未竟待办浅色预览：DSH 桌面侧边栏与待办收件箱，优先事项显示简短依据，可从清单直接回到原对话](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-light.png)
+**浅色模式**
 
-界面、桌面侧边栏、工作区会话名与待办均使用虚构示例数据。[查看深色模式](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-dark.png)
+![未竟待办浅色预览：完整 DSH 桌面界面，包含虚构侧边栏与待办收件箱](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-light.png)
+
+**深色模式**
+
+![未竟待办深色预览：完整 DSH 桌面界面，包含虚构侧边栏与待办收件箱](https://raw.githubusercontent.com/ivy-lyy/dsh-unfinished-inbox/main/docs/screenshot-dark.png)
+
+以上界面、桌面侧边栏、工作区会话名与待办均使用虚构示例数据。
 
 ## 快速安装
 
 适用于 DeepSeek Harness 0.4（`>=0.4.0-rc.1 <0.5.0`）。
 
-1. 打开 DSH 插件管理器，添加 npm 包 `dsh-unfinished-inbox`。[查看 npm 包](https://www.npmjs.com/package/dsh-unfinished-inbox)。如果搜索列表里暂时没出现，直接输入完整包名即可，npm 搜索索引可能有延迟。
+1. 打开 DSH 插件市场，搜索完整包名 `dsh-unfinished-inbox` 并安装；也可以打开 DSH 插件管理器，添加 npm 包 `dsh-unfinished-inbox`。[查看 npm 包](https://www.npmjs.com/package/dsh-unfinished-inbox)。如果插件管理器的搜索列表里暂时没出现，直接输入完整包名即可，npm 搜索索引可能有延迟。
 2. 从侧栏打开「未竟待办」。第一次可以选一个小项目，核对模型和对话数量，在「查看并选择本次要整理的对话」里排除私人对话。
 3. 点「开始整理我的对话」。选一条待办，点「接着做」，原对话打开后，待办就会转为进行中。
 
 取消勾选的对话以后也会被排除，直到你手动恢复。只想看看上下文时，点「打开原对话」即可保留待办状态。
 
-插件市场收录后，也可以直接在插件市场搜索「未竟待办」安装；目前请先使用上面的方式。
+插件已经收录到 DSH 插件市场。如果市场里暂时搜不到（目录缓存可能滞后），重新打开一次插件市场，或直接用上面的插件管理器输入完整包名安装。
 
 <details>
 <summary>其他安装方式</summary>
@@ -60,6 +66,16 @@
 - **本机保留什么？** 包括待办摘要、原文短摘录、优先依据、处理状态、设置、排除记录和用量统计。插件不另存整段聊天，不改写聊天记录。卸载后状态文件仍会保留，位置为 `$DSH_HOME/unfinished-inbox/state.json`，默认是 `~/.dsh/unfinished-inbox/state.json`。
 
 [详细规则、数据处理与使用边界](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.zh-CN.md)
+
+## English
+
+**Unfinished Inbox** is a plugin for DeepSeek Harness (DSH) that looks back through your conversation history and finds unresolved decisions and actions—things left undecided, not yet done, or never followed up on—so you can see what still needs you and pick up where you left off.
+
+It offers an only-priority view with short, quote-checked priority reasons, manual priority overrides, undo, privacy exclusions and a “continue where you left off” link back to the original conversation. It follows DSH light and dark themes.
+
+You confirm the scope before the first scan; automatic scans are off by default. Todo results are stored locally. During a scan, selected conversation text is sent to the model service configured in your DSH, which may incur usage costs. See the [English guide](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.en.md) for full behavior and limitations.
+
+**Install:** search for `dsh-unfinished-inbox` in the DSH plugin market, or add the npm package with the same name. Requires DeepSeek Harness 0.4 (`>=0.4.0-rc.1 <0.5.0`).
 
 ## 反馈与开发
 
