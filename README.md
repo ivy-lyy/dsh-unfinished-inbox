@@ -38,7 +38,7 @@
 <summary>其他安装方式</summary>
 
 - GitHub 安装时，把 <https://github.com/ivy-lyy/dsh-unfinished-inbox> 交给 DSH 插件管理器添加。
-- 本地安装时，选择插件源码或发布目录。开发源码使用本地包名 `@local/dsh-unfinished-inbox`。
+- 本地安装时，选择插件源码或发布目录；源码和发布版都使用公开包名 `dsh-unfinished-inbox`。
 
 </details>
 

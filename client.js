@@ -6,7 +6,7 @@
  * 数据契约以 Host 的 index.js 为准（/unfinished-inbox/api/state|scan|update）。
  */
 window.__ModuleLoader__.load({
-  id: '@local/dsh-unfinished-inbox',
+  id: 'dsh-unfinished-inbox',
   factory(require) {
     'use strict';
 

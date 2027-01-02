@@ -1,6 +1,6 @@
 # 发布清单（v0.5.5）
 
-这份清单给维护者用。源码仓库里的本地开发包名是 `@local/dsh-unfinished-inbox`；公开包名是 `dsh-unfinished-inbox`。
+这份清单给维护者用。源码仓库和发布版统一使用公开包名 `dsh-unfinished-inbox`。
 
 ## 1. 发布前确认
 
@@ -19,9 +19,9 @@ node scripts/build-release.mjs
 
 - 创建 `release/dsh-unfinished-inbox-0.5.5/`；
 - 复制 `index.js`、`client.js`、`cordis.patch.yml`、`icon.svg`、`README.md`、`CHANGELOG.md`、`LICENSE`、`locale/`、`docs/`；
-- 把包名改为公开名 `dsh-unfinished-inbox`，将 `private` 设为 `false`，去掉 `scripts`；
-- 把 `cordis.patch.yml` 与 `client.js` 中的 `@local/dsh-unfinished-inbox` 改成 `dsh-unfinished-inbox`（客户端模块 id 必须与安装后的包名一致）。
-- 构建前校验 `package.json` 的语义化版本与 `RELEASE_NAME` 是安全的 npm 包名，并确认输出目录位于 `release/` 内；清理旧版本目录只允许删除 `release/` 下的构建产物。
+- 保留公开包名 `dsh-unfinished-inbox`，将 `private` 设为 `false`，去掉 `scripts`；
+- `cordis.patch.yml` 与 `client.js` 都引用同一个公开包名（客户端模块 id 必须与安装后的包名一致）；如果通过 `RELEASE_NAME` 指定了另一个安全包名，脚本会同步改写这两处模块名；
+- 构建前校验 `package.json` 的语义化版本与包名，确认 `RELEASE_NAME` 是安全的 npm 包名且不是 `@local/...` 本地别名，并确认输出目录位于 `release/` 内；清理旧版本目录只允许删除 `release/` 下的构建产物。
 
 发布目录保留 `engines.dsh: ">=0.4.0-rc.1 <0.5.0"`。`test/`、`scripts/`、`design/` 不属于发布内容。公开上架前请先完成下一节的隔离验收，尤其是范围、排除、停止、保存失败与费用确认。
 

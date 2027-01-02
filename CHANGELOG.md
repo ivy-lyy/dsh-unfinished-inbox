@@ -1,5 +1,9 @@
 # 更新记录
 
+## 未发布
+
+- **包名统一为公开名**：源码仓库 `package.json`、`cordis.patch.yml` 与 `client.js` 的模块 id 统一为 `dsh-unfinished-inbox`（原先源码使用本地开发名 `@local/dsh-unfinished-inbox`）。这样 DSH 插件市场才能按 GitHub 仓库自动识别 npm 包并显示版本号与近 30 天下载量，也让 GitHub 源码安装与 npm 安装使用同一个包名。不改变插件功能，npm 0.5.5 已发布内容无需重发。
+
 ## 0.5.5 · 2027-01-01
 
 - **README 补齐英文介绍**：在中文首页加入 `English` 段落，说明插件用途、主要功能、首次确认与自动整理默认关闭、费用/本机数据边界，并链接到英文详细说明 `docs/DETAIL.en.md` 与安装方式。

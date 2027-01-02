@@ -1,14 +1,19 @@
-// Build a publishable copy of the locally installed plugin.
-// The working copy stays @local/private so the desktop profile link keeps working.
+// Build a publishable copy of the plugin.
+// The source tree already uses the public package name; the release copy only
+// flips `private` and strips dev-only scripts.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-const publicName = process.env.RELEASE_NAME || 'dsh-unfinished-inbox';
+const sourceName = pkg.name;
+const publicName = process.env.RELEASE_NAME || sourceName;
 if (!/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(publicName)) {
   throw new Error('RELEASE_NAME must be a safe npm package name');
+}
+if (publicName.startsWith('@local/')) {
+  throw new Error('package.json must use the public package name, not a local @local alias');
 }
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(pkg.version)) {
   throw new Error('package.json version must be a valid semantic version');
@@ -33,16 +38,22 @@ fs.writeFileSync(path.join(outDir, 'package.json'), `${JSON.stringify(releasePkg
 
 const patchPath = path.join(outDir, 'cordis.patch.yml');
 const patch = fs.readFileSync(patchPath, 'utf8');
-if (!patch.includes('@local/dsh-unfinished-inbox')) {
-  throw new Error('cordis.patch.yml does not contain the local package name');
+const patchName = `name: '${sourceName}'`;
+if (!patch.includes(patchName)) {
+  throw new Error('cordis.patch.yml does not reference the package name');
 }
-fs.writeFileSync(patchPath, patch.replaceAll('@local/dsh-unfinished-inbox', publicName));
+if (sourceName !== publicName) {
+  fs.writeFileSync(patchPath, patch.replace(patchName, `name: '${publicName}'`));
+}
 
 // The client module loader matches its id against the installed package name.
 const clientPath = path.join(outDir, 'client.js');
 const client = fs.readFileSync(clientPath, 'utf8');
-if (!client.includes('@local/dsh-unfinished-inbox')) throw new Error('client.js does not contain the local module id');
-fs.writeFileSync(clientPath, client.replaceAll('@local/dsh-unfinished-inbox', publicName));
+const clientId = `id: '${sourceName}'`;
+if (!client.includes(clientId)) throw new Error('client.js does not contain the package module id');
+if (sourceName !== publicName) {
+  fs.writeFileSync(clientPath, client.replace(clientId, `id: '${publicName}'`));
+}
 
 console.log(`release staged: ${outDir}`);
 console.log(`public package: ${publicName}@${releasePkg.version}`);
