@@ -69,13 +69,15 @@
 
 ## English
 
-**Unfinished Inbox** is a plugin for DeepSeek Harness (DSH) that looks back through your conversation history and finds unresolved decisions and actions—things left undecided, not yet done, or never followed up on—so you can see what still needs you and pick up where you left off.
+**Unfinished Inbox** is a todo inbox plugin for DeepSeek Harness (DSH) that looks back through your conversation history to surface unfinished tasks, unresolved decisions and actions—things left undecided, not yet done, or never followed up on—so you can see what still needs you and pick up where you left off.
 
 It offers an only-priority view with short, quote-checked priority reasons, manual priority overrides, undo, privacy exclusions and a “continue where you left off” link back to the original conversation. It follows DSH light and dark themes.
 
 You confirm the scope before the first scan; automatic scans are off by default. Todo results are stored locally. During a scan, selected conversation text is sent to the model service configured in your DSH, which may incur usage costs. See the [English guide](https://github.com/ivy-lyy/dsh-unfinished-inbox/blob/main/docs/DETAIL.en.md) for full behavior and limitations.
 
 **Install:** search for `dsh-unfinished-inbox` in the DSH plugin market, or add the npm package with the same name. Requires DeepSeek Harness 0.4 (`>=0.4.0-rc.1 <0.5.0`).
+
+If Unfinished Inbox helps you catch something you would have forgotten, a [GitHub Star](https://github.com/ivy-lyy/dsh-unfinished-inbox/stargazers) ⭐ or a short note about your use case in the [Issues](https://github.com/ivy-lyy/dsh-unfinished-inbox/issues) is always appreciated.
 
 ## 反馈与开发
 
